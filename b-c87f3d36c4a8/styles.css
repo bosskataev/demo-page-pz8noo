@@ -1,0 +1,1196 @@
+/* Прототип TechPrice — стили по docs/05-ux/design-system.md.
+   Цвета — только из раздела 2.1; пары «текст — фон» — из таблицы контраста 2.2 (T01…T16, G01…G06):
+   text #1A1A1A на bg #FFFFFF — 17,40 : 1 (T01); на surface #F2F3F5 — 15,68 (T02); на selected_bg #E8F0FE — 15,19 (T03);
+   на training_bg #FFF1C2 — 15,43 (T04); на chip_bg #E6E8EB — 14,18 (T05); на error_surface #FCEEEE — 15,42 (T06);
+   error #B3261E на bg — 6,54 (T07), на error_surface — 5,79 (T08); accent #0B57D0 на bg — 6,39 (T09), на surface — 5,75 (T10);
+   on_accent #FFFFFF на accent — 6,39 (T13), на accent_pressed #0842A0 — 9,14 (T14);
+   disabled_text #4F545B на disabled_bg #E6E8EB — 6,22 (T15); camera_text #FFFFFF на camera_bg #000000 — 21 (T16).
+   Рамки: border #6B6F76 на bg — 5,05 (G01), на surface — 4,55 (G02); accent на bg — 6,39 (G03); error на bg — 6,54 (G04);
+   training_border #7A5C00 на training_bg — 5,54 (G05).
+   Анимации нет нигде (раздел 1); тёмной темы нет (D-204); масштаб страницы не запрещается. */
+
+:root {
+  --text: #1A1A1A;
+  --bg: #FFFFFF;
+  --surface: #F2F3F5;
+  --border: #6B6F76;
+  --divider: #D5D8DC;
+  --accent: #0B57D0;
+  --accent-pressed: #0842A0;
+  --on-accent: #FFFFFF;
+  --selected-bg: #E8F0FE;
+  --error: #B3261E;
+  --error-surface: #FCEEEE;
+  --training-bg: #FFF1C2;
+  --training-border: #7A5C00;
+  --chip-bg: #E6E8EB;
+  --disabled-bg: #E6E8EB;
+  --disabled-text: #4F545B;
+  --camera-bg: #000000;
+  --camera-text: #FFFFFF;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* 3.2: iPhone берёт размер основного текста системы и следует настройке «Размер текста». */
+html {
+  font: -apple-system-body;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+
+/* 4.1: одна колонка; поля 16 точек; на широком экране колонка 640 точек посередине. */
+.wrap {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 max(16px, env(safe-area-inset-right)) 32px max(16px, env(safe-area-inset-left));
+}
+
+/* CMP-01. Шапка: не закреплена; справа место под невидимую область экрана ведущего (prototype.md, 8.1). */
+.site-header {
+  position: relative;
+  max-width: 640px;
+  margin: 0 auto;
+  min-height: 52px;
+  padding: 12px 60px 8px max(16px, env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.lead-corner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  opacity: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  cursor: default;
+}
+
+/* 3.2 Размеры: доли основного размера, текста меньше основного нет. */
+h1, .h1 {
+  font-size: 1.5em;
+  line-height: 1.25;
+  font-weight: 600;
+  margin: 8px 0 16px;
+}
+
+h2, .h2 {
+  font-size: 1.25em;
+  line-height: 1.3;
+  font-weight: 600;
+  margin: 32px 0 12px;
+}
+
+h3, .h3 {
+  font-size: 1em;
+  line-height: 1.35;
+  font-weight: 600;
+  margin: 24px 0 8px;
+}
+
+p {
+  margin: 0 0 12px;
+}
+
+h1:focus, h2:focus, [tabindex="-1"]:focus {
+  outline: none;
+}
+
+h1:focus-visible, [tabindex="-1"]:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* CMP-14. Сумма: цифры одинаковой ширины, не разрывается. */
+.money, .nowrap {
+  white-space: nowrap;
+}
+
+/* 3.3, CMP-12 (О-41): «{день} {месяц} {год},» переносится перед собой целиком; внутри — только если шире строки. */
+.date-group {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.money, .deadline, .tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.money-large {
+  font-size: 1.25em;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.stack > * + * {
+  margin-top: 12px;
+}
+
+.block-gap {
+  margin-top: 24px;
+}
+
+/* CMP-03. Кнопка: во всю ширину, не ниже 48 точек, текст переносится. */
+.btn {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  white-space: normal;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.btn + .btn, .btn-group > * + * {
+  margin-top: 12px;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 0;
+}
+
+.btn-primary:active {
+  background: var(--accent-pressed);
+}
+
+.btn-secondary {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:active {
+  background: var(--surface);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  background: var(--disabled-bg);
+  color: var(--disabled-text);
+  border: 0;
+  cursor: default;
+}
+
+/* CMP-03: рамка фокуса 3 точки accent. Safari на iOS 15.0–15.3 не знает :focus-visible и отбрасывает весь список
+   селекторов, где он стоит (замечание PS-07), поэтому:
+   - основное правило — на :focus (его знают все);
+   - рамка при касании гасится отдельным правилом :focus:not(:focus-visible) — старый Safari отбросит только его,
+     и рамка там останется и при касании;
+   - :focus-within у строк выбора и отметок — своим правилом. */
+.btn:focus,
+.link-row:focus {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn:focus:not(:focus-visible),
+.link-row:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.choice:focus-within,
+.check:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.field-input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* CMP-04. Ссылка — отдельная строка не ниже 44 точек во всю ширину. */
+.link-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 0;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.link-row:active {
+  background: var(--surface);
+}
+
+/* CMP-08. Поле: подпись над полем всегда видна; не меньше 48 точек; текст не меньше 16 точек. */
+.field {
+  margin: 0 0 24px;
+}
+
+.field-label {
+  display: block;
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+
+.field-hint {
+  margin: 0 0 8px;
+}
+
+.field-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.field-input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: max(1rem, 16px);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+textarea.field-input {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.field-input:focus {
+  border: 2px solid var(--accent);
+  padding: 9px 11px;
+  outline: none;
+}
+
+.field-input[aria-invalid="true"] {
+  border: 2px solid var(--error);
+  padding: 9px 11px;
+}
+
+.field-suffix {
+  flex: 0 0 auto;
+}
+
+/* CMP-09. Ошибка, которую можно исправить сейчас — красным. */
+.field-error {
+  margin: 8px 0 0;
+  color: var(--error);
+}
+
+.error-block {
+  margin: 0 0 24px;
+  padding: 12px;
+  background: var(--error-surface);
+  border: 2px solid var(--error);
+  border-radius: 6px;
+}
+
+.error-block > :first-child {
+  color: var(--error);
+  font-weight: 600;
+}
+
+.error-block > :last-child {
+  margin-bottom: 0;
+}
+
+/* CMP-10, CMP-11, CMP-17, CMP-20, CMP-36: блоки на surface — всегда в рамке border (G08). */
+.box {
+  margin: 0 0 24px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.box > :last-child {
+  margin-bottom: 0;
+}
+
+.box h2, .box .h2 {
+  margin-top: 0;
+}
+
+/* CMP-17: блок обязательства сразу над кнопкой, отступ 12 точек. */
+.commit-box {
+  margin-bottom: 12px;
+}
+
+/* CMP-19. Строка учебного режима — первым блоком под шапкой. */
+.training {
+  margin: 0 0 24px;
+  padding: 12px 12px 12px 12px;
+  background: var(--training-bg);
+  border-left: 4px solid var(--training-border);
+}
+
+.training p:last-child {
+  margin-bottom: 0;
+}
+
+/* CMP-16. Метка состояния — один вид у всех состояний. */
+.chip {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--chip-bg);
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* CMP-12. Срок: две строки одного цвета и начертания, без смены вида. */
+.deadline {
+  margin: 0 0 12px;
+}
+
+.deadline p {
+  margin: 0;
+}
+
+/* CMP-36. Блок указателя: только текст, кнопки экрана — вне блока, отступ не меньше 24 точек. */
+.pointer-block {
+  margin-bottom: 24px;
+}
+
+.pointer-block p {
+  margin: 0 0 8px;
+}
+
+/* CMP-18. Окно подтверждения на весь экран; всё окно прокручивается; кнопки в конце содержания. */
+.modal {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--bg);
+}
+
+.modal .wrap {
+  padding-top: max(16px, env(safe-area-inset-top));
+  padding-bottom: max(32px, env(safe-area-inset-bottom));
+}
+
+/* CMP-40: рамка и подпись «Вид к пилоту» только при включённом переключателе экрана ведущего (prototype.md, 8.6).
+   Подпись — обычный текст в рамке border, не красный и не жёлтый. */
+body.pilot-marks [data-pilot] {
+  outline: 2px dashed var(--border);
+  outline-offset: 4px;
+}
+
+.pilot-label {
+  margin: 0 0 8px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* CMP-02. Кнопка «Меню» в шапке — словом, не значком; экран меню — строки-ссылки не ниже 48 точек. */
+.nav-btn {
+  width: auto;
+  min-width: 44px;
+  min-height: 44px;
+  margin-left: auto;
+  padding: 8px 12px;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+}
+
+.nav-row {
+  min-height: 48px;
+  border-bottom: 1px solid var(--divider);
+}
+
+.nav-here {
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* Фото и видео учебных лотов (prototype.md, 4.6): во всю ширину колонки, кадр целиком. */
+.lot-media {
+  margin: 0 0 12px;
+}
+
+.lot-media-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lot-media figcaption {
+  margin-top: 4px;
+}
+
+/* CMP-39. Просмотр фото: на весь экран, фон camera_bg, белый текст (T16). */
+.photo-viewer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  overflow: auto;
+  padding: max(8px, env(safe-area-inset-top)) 8px max(16px, env(safe-area-inset-bottom));
+  background: var(--camera-bg);
+  color: var(--camera-text);
+}
+
+.photo-viewer img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 12px auto 0;
+}
+
+.photo-viewer-close {
+  width: auto;
+  min-width: 44px;
+  min-height: 44px;
+  background: var(--camera-bg);
+  color: var(--camera-text);
+  border: 1px solid var(--camera-text);
+}
+
+.photo-viewer-note {
+  margin: 8px 0 0;
+}
+
+.photo-viewer .btn:focus {
+  outline-color: var(--camera-text);
+}
+
+/* Программа чтения экрана. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Заготовка экрана: наполняет следующая часть прототипа. */
+.stub-screen code, .stub-mark {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 1em;
+}
+
+/* Экран ведущего (prototype.md, раздел 8). */
+.lead-section {
+  margin: 0 0 24px;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--border);
+}
+
+.lead-section > h2 {
+  margin-top: 0;
+}
+
+.lead-list {
+  margin: 0 0 12px;
+  padding: 0 0 0 20px;
+}
+
+.lead-list li {
+  margin: 0 0 8px;
+}
+
+.stub-row {
+  margin: 0 0 12px;
+}
+
+.stub-row .stub-mark {
+  display: block;
+  margin-top: 4px;
+}
+
+/* CMP-07 и CMP-06 в простом виде: строка нажимается целиком, не ниже 48 точек. */
+.check,
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.check input,
+.choice input {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.choice-selected {
+  background: var(--selected-bg);
+  border: 2px solid var(--accent);
+  padding: 7px 11px;
+}
+
+fieldset {
+  margin: 0 0 24px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+legend {
+  padding: 0;
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+
+/* CMP-07. Отметка: строка нажимается целиком (.check выше); ошибка — строкой под отметкой (CMP-09). */
+.check-field {
+  margin: 0 0 12px;
+}
+
+.check-field .check {
+  margin-bottom: 0;
+}
+
+.check-field .field-error {
+  margin-top: 8px;
+}
+
+/* CMP-37. Раздел длинной страницы: заголовок раздела, абзацы и списки; не сворачивается. */
+.page-section {
+  margin: 0 0 24px;
+}
+
+.plain-list {
+  margin: 0 0 12px;
+  padding: 0 0 0 20px;
+}
+
+.plain-list li {
+  margin: 0 0 8px;
+}
+
+.block-gap-s {
+  margin-top: 8px;
+}
+
+/* CMP-15, вид «название — значение»: блок surface в рамке, строки списком, тонкий разделитель между строками. */
+.kv-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.kv-row {
+  padding: 8px 0;
+}
+
+.kv-row:first-child {
+  padding-top: 0;
+}
+
+.kv-row:last-child {
+  padding-bottom: 0;
+}
+
+.kv-row + .kv-row {
+  border-top: 1px solid var(--divider);
+}
+
+.kv-row > :last-child {
+  margin-bottom: 0;
+}
+
+/* CMP-15, вид «разбивка суммы»: итог — последней строкой, полужирным, крупной суммой; над ним разделитель толще (2 точки border). */
+.breakdown .kv-row + .breakdown-total {
+  border-top: 2px solid var(--border);
+}
+
+.breakdown-total {
+  font-weight: 600;
+}
+
+/* CMP-31. Строка дела: рамка 1 точка border, во всю ширину; вся строка — одна ссылка; «Открыть» — подчёркнутым словом. */
+.task-list {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+}
+
+.task-list > li + li {
+  margin-top: 12px;
+}
+
+.list-row {
+  display: block;
+  min-height: 44px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.list-row:active {
+  background: var(--surface);
+}
+
+.list-row:focus {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.list-row:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.list-row .deadline,
+.list-row > p {
+  margin: 0 0 8px;
+}
+
+.list-row-open {
+  display: block;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* CMP-31, строка со своими кнопками (решение по ставке, черновик в кабинете продавца): не ссылка, та же рамка. */
+.list-card {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+}
+
+.list-card > .deadline,
+.list-card > p {
+  margin: 0 0 12px;
+}
+
+.list-card .commit-box .deadline {
+  margin: 0;
+}
+
+/* Заголовок строки (3.2): название лота в строке кабинета — полужирным основного размера. */
+.row-title {
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* SCR-S02, дерево каталога и выбор раздела: списки без маркеров; вложенный уровень — с отступом 16 точек. */
+.tree {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tree .tree {
+  padding-left: 16px;
+}
+
+.tree > li + li {
+  margin-top: 8px;
+}
+
+.tree > li > .tree {
+  margin-top: 8px;
+}
+
+.tree-toggle {
+  text-align: left;
+}
+
+/* CMP-06. Группа вариантов — с подписью-вопросом; строки — классы .choice и .choice-selected выше. */
+.choice-group .choice:last-child {
+  margin-bottom: 0;
+}
+
+/* CMP-20. Блок «кто увидит» — блок .box сразу под полем. */
+.who-sees {
+  margin-top: 0;
+}
+
+/* Части длинного экрана без заголовков (SCR-S04): между блоками — 24 точки (4.2). */
+.part {
+  margin: 0 0 24px;
+}
+
+/* CMP-38. Закреплённая кнопка внизу экрана (SCR-S04-E20): полоса bg с линией сверху, только кнопка; снизу — место на
+   полосу «Домой». У содержимого — отступ на высоту полосы. Окно ниже 500 точек — кнопка не закрепляется. */
+.fixed-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: 12px 0 max(12px, env(safe-area-inset-bottom));
+}
+
+.fixed-bar-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+}
+
+.has-fixed-bar {
+  padding-bottom: calc(2.6em + 64px + env(safe-area-inset-bottom));
+}
+
+/* О-54 (D-209): пока блок указателя хотя бы частично в окне, кнопка не закреплена и стоит в потоке после него. */
+.fixed-bar-docked {
+  padding-bottom: 0;
+}
+
+.fixed-bar-docked .fixed-bar {
+  position: static;
+  margin-top: 24px;
+  padding: 0;
+  border-top: 0;
+}
+
+.fixed-bar-docked .fixed-bar-inner {
+  padding: 0;
+}
+
+@media (max-height: 499px) {
+  .fixed-bar {
+    position: static;
+    margin-top: 24px;
+    padding: 0;
+    border-top: 0;
+  }
+
+  .fixed-bar-inner {
+    padding: 0;
+  }
+
+  .has-fixed-bar {
+    padding-bottom: 0;
+  }
+}
+
+/* CMP-02: слово «Меню» не разрывается переносом по слогам при крупном шрифте (замечание прогона шага С1а): кнопка не
+   сжимается, а если рядом со словом «TechPrice» ей не хватает места, шапка переносит её на следующую строку справа. */
+.site-header {
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  -webkit-hyphens: manual;
+  hyphens: manual;
+}
+
+/* ---------------------------------------------------------------- шаг С2: съёмка, отчёт, публикация */
+
+/* CMP-24. Шаг съёмки: «Шаг N из M» обычным текстом над заголовком шага. */
+.step-count {
+  margin: 0 0 8px;
+}
+
+/* CMP-25. Окно камеры: чёрный прямоугольник во всю ширину колонки; высота — меньшее из «ширина × 4/3» и половины высоты
+   окна браузера, поэтому при шрифте 200 % окно ниже, а указание и кнопки видны. Кадр целиком, с чёрными полями (contain). */
+.cam-window {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  max-height: 50vh;
+  margin: 0 0 12px;
+  overflow: hidden;
+  background: var(--camera-bg);
+  border-radius: 6px;
+}
+
+.cam-preview {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--camera-bg);
+}
+
+/* Строка ожидания внутри окна — camera_text на camera_bg (T16). */
+.cam-wait {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 12px;
+  text-align: center;
+  color: var(--camera-text);
+}
+
+/* Запасные пути — ниже главного действия, столбцом; подсказка — сразу под своей кнопкой. */
+.fallbacks {
+  margin-top: 24px;
+}
+
+.fallbacks > .field-hint {
+  margin-top: 8px;
+}
+
+/* Скрытый выбор файла (как на пробной странице съёмки): не виден и не нажимается сам, открывается кнопкой. */
+.file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Снятое — на месте окна, кадр целиком. */
+.shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 70vh;
+  margin: 0 0 12px;
+  object-fit: contain;
+  background: var(--camera-bg);
+  border-radius: 6px;
+}
+
+/* CMP-26. Прибор записи — обычный текст, цвет не меняется, не мигает. */
+.record-meter {
+  margin: 12px 0 0;
+}
+
+.error-block h2 {
+  margin-top: 0;
+}
+
+.skip-block .field {
+  margin-bottom: 12px;
+}
+
+/* CMP-27. Совет о видео — блок surface; пара равного веса под текстом. */
+.video-advice .btn-group {
+  margin-top: 12px;
+}
+
+/* CMP-23. Отчёт лота: сведения лота, затем шаги — каждый в своей рамке; «Переснять шаг» у продавца — за рамкой шага. */
+.report-step {
+  margin: 0 0 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.report-step h2 {
+  margin-top: 0;
+}
+
+.report-step > :last-child {
+  margin-bottom: 0;
+}
+
+.report-after {
+  margin: 0 0 24px;
+}
+
+.report-media {
+  margin: 0 0 12px;
+}
+
+.report-photo {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.report-photo:focus {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.report-photo-img,
+.report-video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.report-video {
+  margin: 0 0 8px;
+  background: var(--camera-bg);
+}
+
+/* CMP-22. Пометка в отчёте: слова в рамке на белом фоне — не путать с меткой состояния CMP-16 (серый фон). */
+.report-mark {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* CMP-33. Вопрос и ответ: метка автора (CMP-41), текст вопроса; ответ — с отступом 16 точек и полосой слева 2 точки border.
+   Пометки «контакт скрыт», «адрес скрыт» — в тексте, в рамке как у CMP-22, переносятся вместе со строкой. */
+.qa-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.qa-list > li + li {
+  margin-top: 24px;
+}
+
+.qa-text,
+.qa-answer p {
+  overflow-wrap: anywhere;
+}
+
+.qa-text .report-mark,
+.qa-answer .report-mark {
+  display: inline;
+  padding: 0 4px;
+}
+
+.qa-answer {
+  margin: 8px 0 12px 16px;
+  padding-left: 12px;
+  border-left: 2px solid var(--border);
+}
+
+.qa-answer:focus {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* SCR-S08-E03 (CMP-21): история ставок — список, не таблица; новые сверху. */
+.bid-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bid-list > li {
+  padding: 8px 0;
+  border-top: 1px solid var(--divider);
+}
+
+.bid-list p {
+  margin: 0;
+}
+
+/* CMP-32. Уведомление — строка списка: что произошло, лот и категория, срок без остатка, «Открыть» отдельной строкой-ссылкой. */
+.notice-row > p,
+.notice-row > .deadline {
+  margin: 0 0 8px;
+}
+
+/* CMP-29 (шаг Б1). Карточка лота в ленте: вся карточка — одна ссылка, рамка border (G01), во всю ширину, столбцом с отступом 12 точек.
+   Фото — в рамке 4 к 3, кадр целиком, поля surface; место фото без снимка — та же рамка, строка text по центру (T02). */
+.feed-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feed-list > li + li {
+  margin-top: 12px;
+}
+
+.feed-card {
+  display: block;
+  min-height: 44px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.feed-card:active {
+  background: var(--surface);
+}
+
+.feed-card:focus {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.feed-card:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.feed-card-line {
+  margin: 8px 0 0;
+}
+
+.feed-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.feed-photo .lot-media {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.feed-photo .lot-media-img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  flex: 1 1 auto;
+  object-fit: contain;
+}
+
+.feed-photo .lot-media figcaption {
+  margin: 0;
+  padding: 0 8px 4px;
+}
+
+.feed-nophoto p {
+  margin: 0;
+  padding: 12px;
+  text-align: center;
+  color: var(--text);
+}
+
+.preview-photos > .feed-photo + .feed-photo {
+  margin-top: 12px;
+}
+
+/* CMP-34 (шаг Б1). Шаги допуска — список, состояние словом; без галочек. */
+.admission-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admission-steps > li {
+  padding: 8px 0;
+  border-top: 1px solid var(--divider);
+}
+
+.admission-steps > li:first-child {
+  border-top: 0;
+}
+
+.admission-steps p {
+  margin: 0;
+}
+
+.admission-steps p + p {
+  margin-top: 4px;
+}
+
+/* SCR-B01-E20: перечень разделов и категорий фильтра — отметки; вложенный уровень с отступом 16 точек. */
+.filter-tree {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.filter-tree .filter-tree {
+  padding-left: 16px;
+}
+
+/* Страница тестов. */
+.test-results {
+  padding-left: 20px;
+}
+
+.test-fail {
+  color: var(--error);
+}
