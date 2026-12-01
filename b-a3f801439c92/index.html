@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src 'self' blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>TechPrice</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<!-- Экран участника (prototype.md, раздел 12). Наполняет app.js. -->
+<div id="app"></div>
+<!-- Экран ведущего (раздел 8). Наполняет lead.js; открывается поверх экрана участника. -->
+<div id="lead" hidden></div>
+<!-- Окна подтверждения (design-system.md, CMP-18). -->
+<div id="modal-root"></div>
+</body>
+</html>
