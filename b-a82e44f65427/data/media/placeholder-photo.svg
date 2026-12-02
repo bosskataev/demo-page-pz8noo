@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <!-- Нейтральная нарисованная заглушка вместо учебного фото (prototype.md, раздел 4.6). Без текста. -->
+  <rect width="400" height="300" fill="#F2F3F5"/>
+  <rect x="1" y="1" width="398" height="298" fill="none" stroke="#6B6F76" stroke-width="2"/>
+  <rect x="130" y="60" width="140" height="180" rx="10" fill="none" stroke="#6B6F76" stroke-width="4"/>
+  <line x1="130" y1="95" x2="270" y2="95" stroke="#6B6F76" stroke-width="4"/>
+  <circle cx="200" cy="168" r="42" fill="none" stroke="#6B6F76" stroke-width="4"/>
+  <circle cx="155" cy="78" r="5" fill="#6B6F76"/>
+  <circle cx="172" cy="78" r="5" fill="#6B6F76"/>
+</svg>
